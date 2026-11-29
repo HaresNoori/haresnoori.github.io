@@ -3,12 +3,28 @@
 <head>
   <meta charset="utf-8">
   <title>Redirecting to haresnoori.com</title>
-  <meta http-equiv="refresh" content="0; url=https://haresnoori.com/">
-  <link rel="canonical" href="https://haresnoori.com/">
   <meta name="robots" content="noindex">
-  <script>location.replace("https://haresnoori.com/");</script>
 </head>
 <body>
-  <p>This site has moved to <a href="https://haresnoori.com/">haresnoori.com</a>.</p>
+  <p>This site has moved to <a id="moved" href="https://haresnoori.com/">haresnoori.com</a>.</p>
+  <script>
+    (function () {
+      var path = location.pathname || "/";
+      if (path.charAt(0) !== "/") path = "/" + path;
+      var canonical = "https://haresnoori.com" + path;
+      var target = canonical + (location.search || "") + (location.hash || "");
+      var link = document.createElement("link");
+      link.rel = "canonical";
+      link.href = canonical;
+      document.head.appendChild(link);
+      var meta = document.createElement("meta");
+      meta.httpEquiv = "refresh";
+      meta.content = "0; url=" + target;
+      document.head.appendChild(meta);
+      var moved = document.getElementById("moved");
+      if (moved) moved.href = target;
+      location.replace(target);
+    })();
+  </script>
 </body>
 </html>
